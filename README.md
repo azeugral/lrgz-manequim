@@ -42,3 +42,7 @@ Corpo 3D realista (feminino e masculino, malhas da Blender Studio, CC0, em `asse
 - `?vitrine=1`: dentro de outro site (lrgz.com.br/agenda), avisa a própria altura com `postMessage({manequim:1, altura})`.
 - Cache: `PV_V` no build.py (subir a cada mudança no provador).
 - Origem: provador do Taffa (azeugral/taffa, provador.html).
+
+## Provador de piercing 3D (protótipo)
+
+Em `piercing/` (branch `piercing-3d`): orelha escaneada + joias modeladas em milímetros, zircônia com refração por BVH. Página solta em `/piercing/`, fora do build. Ver `piercing/README.md`.

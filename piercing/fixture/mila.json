@@ -1,0 +1,39 @@
+{
+  "_sobre": "Fixture no formato do LRGZ Hub (hub.lrgz.com.br/v1/catalogo/<cliente>): produtos da Nuvemshop. local = furos das tags 'furo:<local>'; a tag '3d:<modelo>' liga a joia ao modelo em piercing/modelos/<modelo>.glb. Preços e variantes copiados do site da Mila (js/loja.js) em 03/12/2026.",
+  "store": { "id": "mila-piercer", "name": "Mila Piercer", "whatsapp": "", "url": "" },
+  "products": [
+    {
+      "id": 105, "handle": { "pt": "cluster-5-navetes" }, "name": { "pt": "Topo cluster 5 navetes" },
+      "local": "Hélix, flat ou conch",
+      "tags": "destaque, furo:Hélix, furo:Flat, furo:Conch, 3d:cluster-5-navetes",
+      "description": { "pt": "Cinco navetes com pontos de luz, titânio ASTM F136." },
+      "images": [{ "src": "fixture/img/cluster-5-navetes.webp" }],
+      "variants": [
+        { "id": 1051, "values": [{ "pt": "Dourado" }], "price": "189.00", "stock": 1 },
+        { "id": 1052, "values": [{ "pt": "Prata" }], "price": "179.00", "stock": 4 }
+      ]
+    },
+    {
+      "id": 207, "handle": { "pt": "ponto-luz-3-garras-14k" }, "name": { "pt": "Ponto de luz 3 garras" },
+      "local": "Aba nasal, lóbulo ou trágus",
+      "tags": "furo:Aba nasal, furo:Lóbulo, furo:Trágus, 3d:ponto-luz-3-garras-14k",
+      "description": { "pt": "O clássico ponto de luz em 3 garras, ouro 14K com certificação Amagold." },
+      "images": [{ "src": "fixture/img/ponto-luz-3-garras-14k.webp" }],
+      "variants": [
+        { "id": 2071, "values": [{ "pt": "14K" }], "price": "339.00", "stock": 4 },
+        { "id": 2072, "values": [{ "pt": "18K sob encomenda" }], "price": "439.00", "stock": 9 }
+      ]
+    },
+    {
+      "id": 301, "handle": { "pt": "argola-conch-gold" }, "name": { "pt": "Argola cravejada para conch" },
+      "local": "Conch ou hélix",
+      "tags": "destaque, furo:Conch, furo:Hélix, 3d:argola-conch-gold",
+      "description": { "pt": "Argola com fileira dupla de zircônias para conch ou hélix cicatrizados. Disponível em prata ou gold." },
+      "images": [{ "src": "fixture/img/argola-conch-gold.webp" }],
+      "variants": [
+        { "id": 3011, "values": [{ "pt": "Dourado" }], "price": "249.00", "stock": 2 },
+        { "id": 3012, "values": [{ "pt": "Prata" }], "price": "239.00", "stock": 3 }
+      ]
+    }
+  ]
+}
