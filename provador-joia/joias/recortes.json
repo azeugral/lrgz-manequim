@@ -1,0 +1,50 @@
+{
+ "cluster-5-navetes": {
+  "tipo": "topo",
+  "pxmm": 40,
+  "ancora": [
+   378.2,
+   147.8
+  ],
+  "tamanho": [
+   582,
+   452
+  ],
+  "metais": {
+   "dourado": "cluster-5-navetes-dourado.webp",
+   "titanio": "cluster-5-navetes-titanio.webp"
+  }
+ },
+ "ponto-luz-3-garras-14k": {
+  "tipo": "topo",
+  "pxmm": 40,
+  "ancora": [
+   84.0,
+   88.0
+  ],
+  "tamanho": [
+   181,
+   176
+  ],
+  "metais": {
+   "ouro14": "ponto-luz-3-garras-14k-ouro14.webp",
+   "titanio": "ponto-luz-3-garras-14k-titanio.webp"
+  }
+ },
+ "argola-conch-gold": {
+  "tipo": "argola",
+  "pxmm": 40,
+  "ancora": [
+   269.2,
+   501.0
+  ],
+  "tamanho": [
+   325,
+   550
+  ],
+  "metais": {
+   "dourado": "argola-conch-gold-dourado.webp",
+   "titanio": "argola-conch-gold-titanio.webp"
+  }
+ }
+}

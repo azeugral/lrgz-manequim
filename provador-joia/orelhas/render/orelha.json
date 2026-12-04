@@ -1,0 +1,113 @@
+{
+ "largura": 1080,
+ "altura": 1350,
+ "lado": "direita",
+ "fotos": [
+  "foto-0.webp",
+  "foto-1.webp",
+  "foto-2.webp",
+  "foto-3.webp"
+ ],
+ "tons": [
+  "#eec3a6",
+  "#d49c7c",
+  "#a26c50",
+  "#5f4135"
+ ],
+ "furos": [
+  {
+   "id": "lobulo-1",
+   "nome": "Lóbulo 1",
+   "x": 619.8,
+   "y": 1206.3,
+   "angulo": 129.9,
+   "pxmm": 17.76
+  },
+  {
+   "id": "lobulo-2",
+   "nome": "Lóbulo 2",
+   "x": 526.2,
+   "y": 1157.1,
+   "angulo": 153.5,
+   "pxmm": 18.1
+  },
+  {
+   "id": "lobulo-3",
+   "nome": "Lóbulo 3",
+   "x": 450.4,
+   "y": 1078.0,
+   "angulo": -138.0,
+   "pxmm": 18.17
+  },
+  {
+   "id": "helix",
+   "nome": "Hélix",
+   "x": 263.9,
+   "y": 289.0,
+   "angulo": -71.3,
+   "pxmm": 17.84
+  },
+  {
+   "id": "mid-helix",
+   "nome": "Mid-hélix",
+   "x": 242.7,
+   "y": 596.1,
+   "angulo": -91.6,
+   "pxmm": 17.81
+  },
+  {
+   "id": "forward-helix",
+   "nome": "Forward hélix",
+   "x": 797.1,
+   "y": 364.6,
+   "angulo": 52.8,
+   "pxmm": 17.23
+  },
+  {
+   "id": "flat",
+   "nome": "Flat",
+   "x": 405.4,
+   "y": 364.3,
+   "angulo": -25.2,
+   "pxmm": 17.26
+  },
+  {
+   "id": "rook",
+   "nome": "Rook",
+   "x": 547.4,
+   "y": 480.8,
+   "angulo": -19.2,
+   "pxmm": 17.09
+  },
+  {
+   "id": "daith",
+   "nome": "Daith",
+   "x": 663.1,
+   "y": 655.1,
+   "angulo": -77.4,
+   "pxmm": 16.51
+  },
+  {
+   "id": "conch",
+   "nome": "Conch",
+   "x": 555.6,
+   "y": 750.1,
+   "angulo": -60.2,
+   "pxmm": 16.0,
+   "argola": {
+    "x": 438.1,
+    "y": 737.4,
+    "angulo": -53.1,
+    "pxmm": 17.61
+   }
+  },
+  {
+   "id": "tragus",
+   "nome": "Trágus",
+   "x": 743.1,
+   "y": 788.8,
+   "angulo": 4.9,
+   "pxmm": 17.11
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Provador na joia · protótipo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="provador.css?v=2">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="#">Mila Piercer</a>
+  <nav id="outras" aria-label="Outras joias"></nav>
+  <button type="button" class="combo-b" id="b-combo" aria-label="Minha combinação">Combinação <span id="n-combo">0</span></button>
+</header>
+
+<main id="ficha" class="ficha" aria-live="polite"></main>
+
+<!-- provador em tela cheia -->
+<section id="prov" class="prov" hidden aria-label="Provador">
+  <div class="prov-orelha">
+    <div class="orelha" id="orelha-grande"></div>
+    <button type="button" class="prov-voltar" id="b-fechar">← Voltar à joia</button>
+    <div class="tons" id="tons" role="group" aria-label="Tom de pele"></div>
+  </div>
+  <div class="prov-lado">
+    <p class="rot">Provador</p>
+    <h2 id="prov-nome"></h2>
+    <p class="nota" id="prov-dica">Toque nos pontos da orelha para provar. Dá para marcar mais de um.</p>
+    <p class="rot">Onde esta joia pode ir</p>
+    <div class="locais" id="prov-locais"></div>
+    <div class="cores" id="prov-cores" role="group" aria-label="Cor"></div>
+    <div class="giro" id="prov-giro" hidden>
+      <span>Ajustar o ângulo</span>
+      <button type="button" data-g="-10" aria-label="Girar para a esquerda">↺</button>
+      <button type="button" data-g="10" aria-label="Girar para a direita">↻</button>
+    </div>
+    <p class="rot">Trocar de joia</p>
+    <div class="trocar" id="prov-trocar"></div>
+    <div class="combo" id="combo">
+      <p class="rot">Minha combinação</p>
+      <ol id="combo-itens"></ol>
+      <p class="total" id="combo-total"></p>
+      <button type="button" class="b-zap" id="b-zap" disabled>Enviar para a Mila pelo WhatsApp</button>
+      <p class="nota">Prévia ilustrativa: joias em tamanho real numa orelha de referência. A Mila confirma o ponto na avaliação.</p>
+    </div>
+  </div>
+</section>
+
+<dialog id="msg">
+  <form method="dialog">
+    <p class="rot">O que a Mila recebe</p>
+    <img id="msg-img" alt="Montagem da orelha">
+    <pre id="msg-texto"></pre>
+    <div class="acoes"><button value="ok">Fechar</button></div>
+  </form>
+</dialog>
+
+<script type="module" src="provador.js?v=2"></script>
+</body>
+</html>
