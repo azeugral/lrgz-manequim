@@ -70,11 +70,15 @@ function rota() {
 /* ---------- orelha: foto + recortes ---------- */
 function recorte(modelo, vari) {
   const r = R[modelo], m = metalDaVariante(vari?.nome);
-  return { r, arq: `joias/${r.metais[m] || Object.values(r.metais)[0]}` };
+  const tras = r.tras && (r.tras[m] || Object.values(r.tras)[0]);
+  return { r, arq: `joias/${r.metais[m] || Object.values(r.metais)[0]}`, tras: tras && `joias/${tras}` };
 }
-function camadaJoia(prod, vari, furoId, giro, extra = "") {
+// argola: duas camadas no mesmo quadro; a de trás (atras = true) só aparece fora do contorno da orelha
+function camadaJoia(prod, vari, furoId, giro, extra = "", atras = false) {
   const f0 = O.furos.find((f) => f.id === furoId); if (!f0) return "";
-  const { r, arq } = recorte(prod.modelo, vari);
+  const { r, arq: frente, tras } = recorte(prod.modelo, vari);
+  if (atras && !tras) return "";
+  const arq = atras ? tras : frente;
   const f = r.tipo === "argola" && f0.argola ? f0.argola : f0;
   const s = f.pxmm / r.pxmm;                              // px da foto por px do recorte
   const w = r.tamanho[0] * s, h = r.tamanho[1] * s;
@@ -86,8 +90,15 @@ function camadaJoia(prod, vari, furoId, giro, extra = "") {
 function orelha(el, { marcadores = true, previa = null } = {}) {
   const foto = `${ORELHA}/${O.fotos[Math.min(tom, O.fotos.length - 1)]}`;
   let html = `<img class="foto" src="${foto}" alt="Orelha de referência" draggable="false">`;
-  for (const [id, c] of Object.entries(combo)) if (!(previa && previa.furo === id)) html += camadaJoia(c.prod, c.vari, id, c.giro);
-  if (previa?.furo) html += camadaJoia(previa.prod, previa.vari, previa.furo, previa.giro, "nova");
+  const camadas = (atras) => {
+    let h = "";
+    for (const [id, c] of Object.entries(combo)) if (!(previa && previa.furo === id)) h += camadaJoia(c.prod, c.vari, id, c.giro, "", atras);
+    if (previa?.furo) h += camadaJoia(previa.prod, previa.vari, previa.furo, previa.giro, "nova", atras);
+    return h;
+  };
+  const tras = O.mascara ? camadas(true) : "";
+  if (tras) html += `<div class="tras" style="--mascara:url('${ORELHA}/${O.mascara}')">${tras}</div>`;
+  html += camadas(false);
   if (marcadores) for (const f of O.furos) {
     if (!atual.furos.includes(f.id)) continue;
     const tem = combo[f.id]?.prod.id === atual.id;
@@ -218,15 +229,28 @@ async function imagemDaMontagem() {
   const g = c.getContext("2d");
   const carregar = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = src; });
   g.drawImage(await carregar(`${ORELHA}/${O.fotos[Math.min(tom, O.fotos.length - 1)]}`), 0, 0, O.largura, O.altura);
-  for (const [id, cc] of Object.entries(combo)) {
-    const f0 = O.furos.find((f) => f.id === id), { r, arq } = recorte(cc.prod.modelo, cc.vari);
-    const f = r.tipo === "argola" && f0.argola ? f0.argola : f0, s = f.pxmm / r.pxmm;
-    const ang = (f.angulo + (cc.giro ?? GIRO[cc.prod.modelo]?.[id] ?? 0)) * Math.PI / 180;
-    g.save(); g.translate(f.x, f.y); g.rotate(ang);
-    g.shadowColor = "rgba(60,25,15,.45)"; g.shadowBlur = 3; g.shadowOffsetX = 1; g.shadowOffsetY = 2;
-    g.drawImage(await carregar(arq), -r.ancora[0] * s, -r.ancora[1] * s, r.tamanho[0] * s, r.tamanho[1] * s);
-    g.restore();
+  // desenha cada joia (frente ou trás) girada no furo
+  const pinta = async (ctx, atras) => {
+    for (const [id, cc] of Object.entries(combo)) {
+      const f0 = O.furos.find((f) => f.id === id), { r, arq, tras } = recorte(cc.prod.modelo, cc.vari);
+      if (atras && !tras) continue;
+      const f = r.tipo === "argola" && f0.argola ? f0.argola : f0, s = f.pxmm / r.pxmm;
+      const ang = (f.angulo + (cc.giro ?? GIRO[cc.prod.modelo]?.[id] ?? 0)) * Math.PI / 180;
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang);
+      ctx.shadowColor = "rgba(60,25,15,.45)"; ctx.shadowBlur = 3; ctx.shadowOffsetX = 1; ctx.shadowOffsetY = 2;
+      ctx.drawImage(await carregar(atras ? tras : arq), -r.ancora[0] * s, -r.ancora[1] * s, r.tamanho[0] * s, r.tamanho[1] * s);
+      ctx.restore();
+    }
+  };
+  if (O.mascara) {   // parte de trás das argolas: só fora do contorno da orelha
+    const t = document.createElement("canvas"); t.width = O.largura; t.height = O.altura;
+    const tg = t.getContext("2d");
+    await pinta(tg, true);
+    tg.globalCompositeOperation = "destination-in";
+    tg.drawImage(await carregar(`${ORELHA}/${O.mascara}`), 0, 0, O.largura, O.altura);
+    g.drawImage(t, 0, 0);
   }
+  await pinta(g, false);
   return c.toDataURL("image/jpeg", .88);
 }
 $("#b-zap").onclick = async () => {

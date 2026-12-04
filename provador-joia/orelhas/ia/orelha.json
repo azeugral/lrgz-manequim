@@ -36,7 +36,13 @@
    "x": 322,
    "y": 335,
    "angulo": -45,
-   "pxmm": 16.6
+   "pxmm": 16.6,
+   "argola": {
+    "x": 340,
+    "y": 352,
+    "angulo": -52,
+    "pxmm": 16.6
+   }
   },
   {
    "id": "mid-helix",
@@ -44,7 +50,13 @@
    "x": 284,
    "y": 560,
    "angulo": -90,
-   "pxmm": 16.6
+   "pxmm": 16.6,
+   "argola": {
+    "x": 320,
+    "y": 575,
+    "angulo": -106,
+    "pxmm": 16.6
+   }
   },
   {
    "id": "forward-helix",
@@ -86,9 +98,9 @@
    "angulo": -60,
    "pxmm": 16.6,
    "argola": {
-    "x": 485,
-    "y": 735,
-    "angulo": -85,
+    "x": 368,
+    "y": 742,
+    "angulo": -106,
     "pxmm": 16.6
    }
   },
@@ -100,5 +112,6 @@
    "angulo": 5,
    "pxmm": 16.6
   }
- ]
+ ],
+ "mascara": "fora.png"
 }

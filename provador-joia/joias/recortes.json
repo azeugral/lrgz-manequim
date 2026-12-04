@@ -35,16 +35,20 @@
   "tipo": "argola",
   "pxmm": 40,
   "ancora": [
-   269.2,
-   501.0
+   171.3,
+   504.0
   ],
   "tamanho": [
-   325,
-   550
+   303,
+   553
   ],
   "metais": {
    "dourado": "argola-conch-gold-dourado.webp",
    "titanio": "argola-conch-gold-titanio.webp"
+  },
+  "tras": {
+   "dourado": "argola-conch-gold-dourado-tras.webp",
+   "titanio": "argola-conch-gold-titanio-tras.webp"
   }
  }
 }

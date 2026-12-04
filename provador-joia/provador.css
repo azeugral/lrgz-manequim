@@ -51,6 +51,7 @@ button { cursor: pointer; }
 .orelha .foto { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .orelha .joia { position: absolute; max-width: none; pointer-events: none; filter: drop-shadow(.06vmin .14vmin .12vmin rgba(60,25,15,.55)); }
 .orelha.mini .joia { filter: none; }
+.orelha .tras { position: absolute; inset: 0; pointer-events: none; -webkit-mask: var(--mascara) 0 0 / 100% 100% no-repeat; mask: var(--mascara) 0 0 / 100% 100% no-repeat; }
 .orelha .joia.nova { animation: pousa .35s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes pousa { from { opacity: 0; scale: 1.08; } }
 .ponto { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 0; padding: 0; background: none; z-index: 2; }

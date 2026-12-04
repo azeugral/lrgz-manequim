@@ -4,10 +4,11 @@ Cada joia modelada (piercing/modelos/<id>.glb: origem na boca do furo, +Z para f
 PNG visto de frente, a PXMM pixels por milímetro, em cada metal. O provador cola o PNG na foto da orelha: a âncora
 (o furo) vai no ponto do furo, o PNG gira para o "rumo" do furo e escala pelos px/mm da foto.
 
-Argola: vista inclinada (a argola abraça a borda); a metade que fica atrás da pele (z < 0) some (holdout).
+Argola: vista quase de frente, um pouco inclinada; sai em duas camadas no mesmo quadro: "frente" (z > 0, por cima da
+pele) e "tras" (z < 0). O provador mostra a de trás só fora do contorno da orelha (máscara fora.png): a argola abraça a borda.
 
 Uso: blender -b --factory-startup -P provador-joia/tools/recortes.py -- <piercing/modelos> <hdri.hdr> <saída> [amostras]
-Saída: <id>-<metal>.png + recortes.json {id: {metais: {...}, ancora: [x, y], pxmm, tipo}}
+Saída: <id>-<metal>.png (+ <id>-<metal>-tras.png) + recortes.json {id: {metais, tras?, ancora: [x, y], pxmm, tipo}}
 """
 import bpy, sys, os, json, math
 from mathutils import Vector, Matrix
@@ -25,11 +26,13 @@ METAIS = {"titanio": ((0.60, 0.58, 0.56), .16), "dourado": ((0.98, 0.72, 0.30), 
 PECAS = {
     "cluster-5-navetes": {"tipo": "topo", "metais": ["dourado", "titanio"]},
     "ponto-luz-3-garras-14k": {"tipo": "topo", "metais": ["ouro14", "titanio"]},
-    "argola-conch-gold": {"tipo": "argola", "metais": ["dourado", "titanio"], "incl": 58},
+    "argola-conch-gold": {"tipo": "argola", "metais": ["dourado", "titanio"], "incl": 22},
 }
 
 saida = {}
+SO = os.environ.get("RECORTE_SO")   # renderiza só uma peça (o recortes.json dessa rodada só tem ela)
 for pid, P in PECAS.items():
+    if SO and pid != SO: continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     bpy.ops.import_scene.gltf(filepath=os.path.join(MOD, pid + ".glb"))
@@ -51,15 +54,24 @@ for pid, P in PECAS.items():
         o.data.materials.clear(); o.data.materials.append(pedra if "pedra" in nome else metal)
         for p in o.data.polygons: p.use_smooth = True
 
-    # a pele é o plano z = 0: corta o que fica atrás dela (haste, fundo, metade de trás da argola)
+    # a pele é o plano z = 0: corta o que fica atrás dela (haste, fundo); na argola guarda as duas metades
     import bmesh
     for o in obs:
         o.data = o.data.copy()   # malhas repetidas (garras) dividem os dados: cada uma ganha a sua
         o.data.transform(o.matrix_world); o.matrix_world = Matrix()
-        bmm = bmesh.new(); bmm.from_mesh(o.data)
-        bmesh.ops.bisect_plane(bmm, geom=bmm.verts[:] + bmm.edges[:] + bmm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 0, 1), clear_inner=True)
-        bmm.to_mesh(o.data); bmm.free(); o.data.update()
-    obs = [o for o in obs if len(o.data.vertices)]
+    inteiro = {o.name: o.data.copy() for o in obs}
+    def corta(atras):
+        for o in obs:
+            o.data = inteiro[o.name].copy()
+            bmm = bmesh.new(); bmm.from_mesh(o.data)
+            bmesh.ops.bisect_plane(bmm, geom=bmm.verts[:] + bmm.edges[:] + bmm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 0, 1),
+                                   clear_inner=not atras, clear_outer=atras)
+            if duas: bmesh.ops.holes_fill(bmm, edges=bmm.edges[:], sides=0)   # fecha o corte (senão aparece o oco)
+            bmm.to_mesh(o.data); bmm.free(); o.data.update()
+            o.hide_render = not len(o.data.vertices)
+    duas = P["tipo"] == "argola"
+    pts_todos = [v.co.copy() for o in obs for v in inteiro[o.name].vertices]
+    corta(False)
 
     # pele invisível para a câmera, logo atrás da joia: as pedras refratam pele (não o vazio) e o metal reflete cor de pele
     bpy.ops.mesh.primitive_plane_add(size=.2, location=(0, 0, -.0003))
@@ -87,7 +99,7 @@ for pid, P in PECAS.items():
     rot = Quaternion((0, 1, 0), incl)                      # câmera olha -Z, cima = +Y (o "rumo" da peça)
     # enquadra a peça
     R = rot.to_matrix().inverted()
-    pts = [R @ (o.matrix_world @ v.co) for o in obs for v in o.data.vertices if (o.matrix_world @ v.co).z > -.0001]
+    pts = [R @ p for p in pts_todos if duas or p.z > -.0001]
     x0, x1 = min(p.x for p in pts), max(p.x for p in pts); y0, y1 = min(p.y for p in pts), max(p.y for p in pts)
     if P["tipo"] == "argola":   # só a parte da frente aparece; mas o quadro cobre tudo
         pass
@@ -126,13 +138,17 @@ for pid, P in PECAS.items():
     except Exception: sc.view_settings.view_transform = 'Standard'
 
     saida[pid] = {"tipo": P["tipo"], "pxmm": PXMM, "ancora": [round(ax, 1), round(ay, 1)], "tamanho": [rx, ry], "metais": {}}
-    for mk in P["metais"]:
-        cor, rug = METAIS[mk]
-        bm.inputs["Base Color"].default_value = (*cor, 1); bm.inputs["Roughness"].default_value = rug
-        arq = f"{pid}-{mk}.png"
-        sc.render.filepath = os.path.join(OUT, arq)
-        bpy.ops.render.render(write_still=True)
-        saida[pid]["metais"][mk] = arq
-        print("recorte", arq, rx, ry)
+    if duas: saida[pid]["tras"] = {}
+    for camada in (("frente", "tras") if duas else ("frente",)):
+        if camada == "tras":
+            corta(True); fundo.hide_render = True   # atrás não tem pele na frente da câmera
+        for mk in P["metais"]:
+            cor, rug = METAIS[mk]
+            bm.inputs["Base Color"].default_value = (*cor, 1); bm.inputs["Roughness"].default_value = rug
+            arq = f"{pid}-{mk}{'-tras' if camada == 'tras' else ''}.png"
+            sc.render.filepath = os.path.join(OUT, arq)
+            bpy.ops.render.render(write_still=True)
+            saida[pid]["tras" if camada == "tras" else "metais"][mk] = arq
+            print("recorte", arq, rx, ry)
 
 json.dump(saida, open(os.path.join(OUT, "recortes.json"), "w", encoding="utf8"), indent=1)
