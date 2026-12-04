@@ -8,7 +8,7 @@ const reais = (v) => Number(v).toLocaleString("pt-BR", { style: "currency", curr
 const Q = new URLSearchParams(location.search);
 const CATALOGO = Q.get("catalogo") || "../piercing/fixture/mila.json";
 const BASE_IMG = CATALOGO.replace(/[^/]*$/, "").replace(/fixture\/$/, "");   // fotos da fixture são relativas a piercing/
-const ORELHA = Q.get("orelha") || "orelhas/render";
+const ORELHA = Q.get("orelha") || "orelhas/ia";
 const DEMO = !Q.has("real");
 
 const FURO_TAG = {
@@ -18,7 +18,7 @@ const FURO_TAG = {
   "flat": ["flat"], "rook": ["rook"], "daith": ["daith"], "conch": ["conch"], "trágus": ["tragus"], "tragus": ["tragus"],
 };
 // giro inicial da peça em cada furo (graus, horário): o cluster acompanha a curva da hélix
-const GIRO = { "cluster-5-navetes": { helix: 160, "mid-helix": 175, flat: 130, conch: 150 } };
+const GIRO = { "cluster-5-navetes": { helix: 228, "mid-helix": 213, flat: 130, conch: 170 } };
 const TONS = ["Clara", "Média", "Morena", "Escura"];
 function metalDaVariante(nome) {
   const n = (nome || "").toLowerCase();
@@ -84,14 +84,14 @@ function camadaJoia(prod, vari, furoId, giro, extra = "") {
 }
 // desenha a orelha num contêiner: combinação + prévia da joia atual; marcadores nos furos permitidos
 function orelha(el, { marcadores = true, previa = null } = {}) {
-  const foto = `${ORELHA}/${O.fotos[tom]}`;
+  const foto = `${ORELHA}/${O.fotos[Math.min(tom, O.fotos.length - 1)]}`;
   let html = `<img class="foto" src="${foto}" alt="Orelha de referência" draggable="false">`;
   for (const [id, c] of Object.entries(combo)) if (!(previa && previa.furo === id)) html += camadaJoia(c.prod, c.vari, id, c.giro);
   if (previa?.furo) html += camadaJoia(previa.prod, previa.vari, previa.furo, previa.giro, "nova");
   if (marcadores) for (const f of O.furos) {
     if (!atual.furos.includes(f.id)) continue;
     const tem = combo[f.id]?.prod.id === atual.id;
-    html += `<button type="button" class="ponto${tem ? " tem" : ""}" data-furo="${f.id}" style="left:${(f.x / O.largura * 100).toFixed(2)}%;top:${(f.y / O.altura * 100).toFixed(2)}%" aria-label="${esc(f.nome)}" aria-pressed="${tem}"><i></i><span>${esc(f.nome)}</span></button>`;
+    html += `<button type="button" class="ponto${combo[f.id] ? " tem" : ""}" data-furo="${f.id}" style="left:${(f.x / O.largura * 100).toFixed(2)}%;top:${(f.y / O.altura * 100).toFixed(2)}%" aria-label="${esc(f.nome)}" aria-pressed="${tem}"><i></i><span>${esc(f.nome)}</span></button>`;
   }
   el.innerHTML = html;
   el.style.aspectRatio = `${O.largura} / ${O.altura}`;
@@ -154,7 +154,8 @@ function provador() {
   const p = atual;
   orelha($("#orelha-grande"));
   $("#prov-nome").textContent = p.nome;
-  $("#tons").innerHTML = TONS.map((n, i) => `<button type="button" data-tom="${i}" aria-pressed="${i === tom}" aria-label="Pele ${n.toLowerCase()}" title="Pele ${n.toLowerCase()}"><i style="background:${O.tons?.[i] || "#ccc"}"></i></button>`).join("");
+  $("#tons").hidden = O.fotos.length < 2;
+  $("#tons").innerHTML = O.fotos.length < 2 ? "" : TONS.map((n, i) => `<button type="button" data-tom="${i}" aria-pressed="${i === tom}" aria-label="Pele ${n.toLowerCase()}" title="Pele ${n.toLowerCase()}"><i style="background:${O.tons?.[i] || "#ccc"}"></i></button>`).join("");
   $("#prov-locais").innerHTML = p.furos.map((id) => {
     const f = O.furos.find((x) => x.id === id), tem = combo[id]?.prod.id === p.id;
     return `<button type="button" data-furo="${id}" aria-pressed="${tem}">${tem ? "✓ " : ""}${esc(f.nome)}</button>`;
@@ -216,7 +217,7 @@ async function imagemDaMontagem() {
   const c = document.createElement("canvas"); c.width = O.largura; c.height = O.altura;
   const g = c.getContext("2d");
   const carregar = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = src; });
-  g.drawImage(await carregar(`${ORELHA}/${O.fotos[tom]}`), 0, 0, O.largura, O.altura);
+  g.drawImage(await carregar(`${ORELHA}/${O.fotos[Math.min(tom, O.fotos.length - 1)]}`), 0, 0, O.largura, O.altura);
   for (const [id, cc] of Object.entries(combo)) {
     const f0 = O.furos.find((f) => f.id === id), { r, arq } = recorte(cc.prod.modelo, cc.vari);
     const f = r.tipo === "argola" && f0.argola ? f0.argola : f0, s = f.pxmm / r.pxmm;

@@ -63,7 +63,7 @@ button { cursor: pointer; }
 .ponto:hover span, .ponto:focus-visible span { opacity: 1; }
 
 /* provador em tela cheia */
-.prov[hidden], .giro[hidden] { display: none; }
+.prov[hidden], .giro[hidden], .tons[hidden] { display: none; }
 .prov { position: fixed; inset: 0; z-index: 10; display: grid; grid-template-columns: minmax(0, 1fr) 420px; background: var(--escuro); color: #f2eee8;
   opacity: 0; transition: opacity .25s; }
 .prov.aberto { opacity: 1; }

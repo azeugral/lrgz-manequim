@@ -1,0 +1,104 @@
+{
+ "largura": 1080,
+ "altura": 1350,
+ "lado": "direita",
+ "fotos": [
+  "foto.webp"
+ ],
+ "furos": [
+  {
+   "id": "lobulo-1",
+   "nome": "Lóbulo 1",
+   "x": 714,
+   "y": 1080,
+   "angulo": 160,
+   "pxmm": 16.6
+  },
+  {
+   "id": "lobulo-2",
+   "nome": "Lóbulo 2",
+   "x": 612,
+   "y": 1036,
+   "angulo": 175,
+   "pxmm": 16.6
+  },
+  {
+   "id": "lobulo-3",
+   "nome": "Lóbulo 3",
+   "x": 525,
+   "y": 985,
+   "angulo": -150,
+   "pxmm": 16.6
+  },
+  {
+   "id": "helix",
+   "nome": "Hélix",
+   "x": 322,
+   "y": 335,
+   "angulo": -45,
+   "pxmm": 16.6
+  },
+  {
+   "id": "mid-helix",
+   "nome": "Mid-hélix",
+   "x": 284,
+   "y": 560,
+   "angulo": -90,
+   "pxmm": 16.6
+  },
+  {
+   "id": "forward-helix",
+   "nome": "Forward hélix",
+   "x": 735,
+   "y": 440,
+   "angulo": 60,
+   "pxmm": 16.6
+  },
+  {
+   "id": "flat",
+   "nome": "Flat",
+   "x": 430,
+   "y": 420,
+   "angulo": -35,
+   "pxmm": 16.6
+  },
+  {
+   "id": "rook",
+   "nome": "Rook",
+   "x": 545,
+   "y": 540,
+   "angulo": -20,
+   "pxmm": 16.6
+  },
+  {
+   "id": "daith",
+   "nome": "Daith",
+   "x": 690,
+   "y": 600,
+   "angulo": -77,
+   "pxmm": 16.6
+  },
+  {
+   "id": "conch",
+   "nome": "Conch",
+   "x": 610,
+   "y": 700,
+   "angulo": -60,
+   "pxmm": 16.6,
+   "argola": {
+    "x": 485,
+    "y": 735,
+    "angulo": -85,
+    "pxmm": 16.6
+   }
+  },
+  {
+   "id": "tragus",
+   "nome": "Trágus",
+   "x": 800,
+   "y": 790,
+   "angulo": 5,
+   "pxmm": 16.6
+  }
+ ]
+}
