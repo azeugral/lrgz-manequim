@@ -130,9 +130,13 @@ print("ilhas removidas", len(ilhas) - 1)
 bm.to_mesh(me); bm.free()
 
 # reduz a orelha
-mod = ob.modifiers.new("dec", 'DECIMATE'); mod.ratio = 0.42; mod.use_collapse_triangulate = True
-bpy.context.view_layer.objects.active = ob
-bpy.ops.object.modifier_apply(modifier="dec")
+# ORELHA_REDUZ=1 mantém a malha inteira (usada só no render da foto, tools/foto.py)
+import os
+RED = float(os.environ.get("ORELHA_REDUZ", ".42"))
+if RED < 1:
+    mod = ob.modifiers.new("dec", 'DECIMATE'); mod.ratio = RED; mod.use_collapse_triangulate = True
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.modifier_apply(modifier="dec")
 print("orelha tris", len(me.polygons))
 
 # cabeça: grade 2 mm na superfície, 0,12 mm atrás do escaneamento

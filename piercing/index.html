@@ -3,33 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Provador de piercing 3D · protótipo</title>
+<title>Provador de piercing · protótipo</title>
 <meta name="robots" content="noindex">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+<link rel="preload" href="foto/pele-1-p.webp" as="image">
 <link rel="preload" href="modelos/orelha.glb" as="fetch" crossorigin>
-<link rel="stylesheet" href="piercing.css?v=1">
+<link rel="stylesheet" href="piercing.css?v=2">
 </head>
 <body>
 <main id="pc">
-  <section id="palco" aria-label="Orelha em 3D">
+  <section id="palco" aria-label="Orelha">
+    <img id="foto-a" class="foto" alt="" draggable="false">
+    <img id="foto-b" class="foto" alt="" draggable="false">
     <canvas id="tela"></canvas>
     <div id="furos" aria-label="Furos"></div>
-    <div id="carga" role="status"><span>Carregando a orelha</span><i></i></div>
-    <div id="dicas" aria-hidden="true">arraste para girar · pinça ou roda para aproximar</div>
-    <button type="button" id="b-geral" hidden>Ver a orelha inteira</button>
+    <div id="carga" role="status"><span>Carregando</span></div>
+    <button type="button" id="b-geral" hidden>← Orelha inteira</button>
+    <div id="tons" role="group" aria-label="Tom de pele"></div>
   </section>
 
   <aside id="painel">
     <header id="topo">
-      <p class="rot">Provador 3D · <span id="loja-nome">Mila Piercer</span></p>
+      <p class="rot">Provador · <span id="loja-nome">Mila Piercer</span></p>
       <h1>Escolha o furo,<br>depois a joia.</h1>
-      <p id="sub">As joias são modeladas em milímetros a partir das fotos da loja. Toque num ponto da orelha ou na lista abaixo.</p>
     </header>
-
-    <section id="pele" aria-label="Tom de pele">
-      <p class="rot">Tom de pele</p>
-      <div id="tons"></div>
-    </section>
 
     <section id="lista-furos" aria-label="Furos">
       <p class="rot">Furos</p>
@@ -38,7 +35,7 @@
 
     <section id="joias" aria-live="polite">
       <p class="rot" id="joias-rot">Joias</p>
-      <div id="cards"><p class="vazio">Escolha um furo para ver as joias que servem nele.</p></div>
+      <div id="cards"><p class="vazio">Toque num ponto da orelha para ver as joias que servem nele.</p></div>
     </section>
 
     <section id="projeto" aria-label="Seu projeto">
@@ -46,7 +43,7 @@
       <ol id="itens"><li class="vazio">Nenhuma joia ainda.</li></ol>
       <p id="total" hidden></p>
       <button type="button" id="b-enviar" disabled>Enviar pelo WhatsApp</button>
-      <p id="nota-demo">Modo demonstração: mostra a mensagem em vez de abrir o WhatsApp.</p>
+      <p id="nota-demo">Demonstração: mostra a mensagem em vez de abrir o WhatsApp.</p>
     </section>
 
     <footer id="creditos">
@@ -58,13 +55,13 @@
 <dialog id="msg">
   <form method="dialog">
     <p class="rot">O que o estúdio recebe</p>
-    <pre id="msg-texto"></pre>
     <img id="msg-img" alt="Imagem da montagem">
+    <pre id="msg-texto"></pre>
     <div class="acoes"><button value="ok">Fechar</button></div>
   </form>
 </dialog>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.18/build/index.module.js"}}</script>
-<script type="module" src="piercing.js?v=1"></script>
+<script type="module" src="piercing.js?v=2"></script>
 </body>
 </html>
